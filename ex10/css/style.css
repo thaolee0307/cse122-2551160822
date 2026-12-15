@@ -1,0 +1,168 @@
+
+:root {
+    --green-dark: #0f766e;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text-color: #374151;
+    --border-color: #d1d5db;
+    --button-reset: #e2e8f0;
+    --blue-checkbox: #0d6efd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text-color);
+}
+
+.the-form {
+    width: 100%;
+    max-width: 660px;
+    margin: 0 auto;
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    background-color: var(--green-dark);
+    color: var(--white);
+    padding: 20px 26px;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+header p {
+    margin: 0;
+    font-size: 13px;
+}
+
+form {
+    padding: 20px;
+}
+
+.dong-2-cot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 0;
+    margin-bottom: 14px;
+}
+
+.nhom-nhap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+label {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: var(--text-color);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.dong-checkbox {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.dong-checkbox input {
+    justify-self: center;
+    accent-color: var(--blue-checkbox);
+}
+
+.dong-checkbox label {
+    font-weight: normal;
+    max-width: 150px;
+    line-height: 1.4;
+    justify-self: start;
+}
+
+.nhom-nut {
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    padding: 9px 17px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+button[type="submit"] {
+    background-color: var(--green-dark);
+    color: var(--white);
+}
+
+button[type="reset"] {
+    background-color: var(--button-reset);
+    color: var(--text-color);
+}
+
+/* Responsive cho màn hình điện thoại */
+@media screen and (max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .the-form {
+        width: 100%;
+    }
+
+    header {
+        padding: 18px;
+    }
+
+    form {
+        padding: 15px;
+    }
+
+    .dong-2-cot {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .dong-checkbox {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .nhom-nut {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .nhom-nut button {
+        width: 100%;
+    }
+}
