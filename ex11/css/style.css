@@ -1,0 +1,94 @@
+
+/* Khai báo biến CSS */
+:root {
+    --mau-nen: #0f172a;
+    --mau-chu: #e2e8f0;
+    --mau-chu-phu: #94a3b8;
+    --mau-the-anh: #1e293b;
+
+    --bo-goc-the: 10px;
+    --bo-goc-anh: 6px;
+}
+
+/* Thiết lập chung */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: var(--mau-nen);
+    color: var(--mau-chu);
+    font-family: Arial, sans-serif;
+}
+
+/* Phần tiêu đề */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+header p {
+    color: var(--mau-chu-phu);
+}
+
+/* Thư viện ảnh */
+.thu-vien-anh {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Bố cục lưới ảnh */
+.luoi-anh {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+/* Thẻ chứa ảnh */
+figure {
+    margin: 0;
+    padding: 12px;
+    background-color: var(--mau-the-anh);
+    border-radius: var(--bo-goc-the);
+    overflow: hidden;
+}
+
+/* Hình ảnh */
+figure img {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: var(--bo-goc-anh);
+}
+
+/* Chú thích ảnh */
+figcaption {
+    padding-top: 10px;
+    text-align: center;
+    color: var(--mau-chu);
+}
+
+/* Máy tính bảng */
+@media (max-width: 768px) {
+    .luoi-anh {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Điện thoại */
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .luoi-anh {
+        grid-template-columns: 1fr;
+    }
+}
