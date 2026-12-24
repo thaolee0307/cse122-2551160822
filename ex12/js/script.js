@@ -53,3 +53,40 @@ function capNhatLich(ngayMoi, thangMoi, namMoi) {
     ngay.textContent = ngayMoi;
     thu.textContent = tinhThu(ngayMoi, thangMoi, namMoi);
 }
+// Xử lý nút In lịch
+formLich.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let ngayMoi = Number(ngayNhap.value);
+    let thangMoi = Number(thangNhap.value);
+    let namMoi = Number(namNhap.value);
+
+    // Kiểm tra dữ liệu nhập
+    if (
+        !Number.isInteger(ngayMoi) ||
+        !Number.isInteger(thangMoi) ||
+        !Number.isInteger(namMoi) ||
+        namMoi < 1 ||
+        thangMoi < 1 ||
+        thangMoi > 12 ||
+        ngayMoi < 1
+    ) {
+        alert("Vui lòng nhập ngày tháng năm hợp lệ!");
+        return;
+    }
+
+    // Xác định ngày cuối cùng của tháng
+    let ngayCuoiThang = new Date(0);
+    ngayCuoiThang.setFullYear(namMoi, thangMoi, 0);
+
+    // Kiểm tra ngày có hợp lệ không
+    if (ngayMoi > ngayCuoiThang.getDate()) {
+        alert("Ngày không hợp lệ trong tháng đã chọn!");
+        return;
+    }
+
+    // Cập nhật lịch
+    capNhatLich(ngayMoi, thangMoi, namMoi);
+
+});
