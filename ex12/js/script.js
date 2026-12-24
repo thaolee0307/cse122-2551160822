@@ -90,3 +90,11 @@ formLich.addEventListener("submit", function(event) {
     capNhatLich(ngayMoi, thangMoi, namMoi);
 
 });
+// Khởi chạy khi mở trang
+hienThiLoiChao();
+
+capNhatLich(
+    Number(ngayNhap.value),
+    Number(thangNhap.value),
+    Number(namNhap.value)
+);
