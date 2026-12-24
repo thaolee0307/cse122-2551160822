@@ -13,3 +13,15 @@ const ngayNhap = document.getElementById("ngay-nhap");
 const thangNhap = document.getElementById("thang-nhap");
 const namNhap = document.getElementById("nam-nhap");
 
+// Hiển thị lời chào theo giờ
+function hienThiLoiChao() {
+    let gio = new Date().getHours();
+
+    if (gio < 12) {
+        loiChao.textContent = "Chào buổi sáng!";
+    } else if (gio < 18) {
+        loiChao.textContent = "Chào buổi chiều!";
+    } else {
+        loiChao.textContent = "Chào buổi tối!";
+    }
+}
