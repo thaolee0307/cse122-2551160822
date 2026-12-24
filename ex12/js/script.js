@@ -25,3 +25,31 @@ function hienThiLoiChao() {
         loiChao.textContent = "Chào buổi tối!";
     }
 }
+// Tính thứ trong tuần
+function tinhThu(ngay, thang, nam) {
+    let ngayCanTinh = new Date(0);
+
+    ngayCanTinh.setFullYear(nam, thang - 1, ngay);
+
+    let soThu = ngayCanTinh.getDay();
+
+    let danhSachThu = [
+        "Chủ nhật",
+        "Thứ Hai",
+        "Thứ Ba",
+        "Thứ Tư",
+        "Thứ Năm",
+        "Thứ Sáu",
+        "Thứ Bảy"
+    ];
+
+    return danhSachThu[soThu];
+}
+
+// Cập nhật tờ lịch
+function capNhatLich(ngayMoi, thangMoi, namMoi) {
+    nam.textContent = namMoi;
+    thang.textContent = "Tháng " + thangMoi;
+    ngay.textContent = ngayMoi;
+    thu.textContent = tinhThu(ngayMoi, thangMoi, namMoi);
+}
