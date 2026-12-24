@@ -1,0 +1,147 @@
+:root {
+    --mau-nen: #f5f5f5;
+    --mau-trang: #FFFFFF;
+    --mau-do: #C62828;
+    --mau-xanh: #1565C0;
+    --mau-xam: #546E7A;
+    --mau-xam-dam: #37474F;
+    --mau-chu: #000000;
+    --mau-vien: #ccc;
+
+    --font-chu: Arial, Helvetica, sans-serif;
+    --bo-goc: 10px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Nền trang */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    background: var(--mau-nen) url("../images/Nen.gif") repeat;
+    font-family: var(--font-chu);
+}
+
+/* Khung chính */
+.khung-bai {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: var(--bo-goc);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+/* Tờ lịch */
+.to-lich {
+    padding: 16px;
+    background: var(--mau-trang);
+    border: 1px solid var(--mau-vien);
+    border-radius: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.nam {
+    color: var(--mau-do);
+    font-size: 14px;
+}
+
+.thang,
+.thu {
+    color: var(--mau-xanh);
+    font-size: 18px;
+}
+
+.ngay {
+    color: var(--mau-do);
+    font-size: 52px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+/* Lời chào */
+.chao {
+    margin: 16px 0;
+    color: var(--mau-do);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+/* Biểu mẫu */
+#form-lich {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 2px solid var(--mau-xanh);
+    border-radius: 8px;
+}
+
+.nhom-nhap {
+    flex: 1;
+    min-width: 0;
+}
+
+.nhom-nhap label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.nhom-nhap input {
+    width: 100%;
+    padding: 4px;
+    border: 1px solid var(--mau-vien);
+    border-radius: 4px;
+    font-size: 14px;
+    text-align: center;
+}
+
+button {
+    width: 55px;
+    padding: 6px 8px;
+    background: var(--mau-xam);
+    color: var(--mau-trang);
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--mau-xam-dam);
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .khung-bai {
+        padding: 15px;
+    }
+
+    #form-lich {
+        gap: 6px;
+        padding: 12px 5px;
+    }
+
+    .nhom-nhap {
+        width: 70px;
+    }
+
+    #form-lich button {
+        width: 65px;
+        font-size: 14px;
+    }
+}
