@@ -22,8 +22,7 @@ Xây dựng trang web đồng hồ điện tử thời gian thực bằng HTML, 
 
 ## Screenshot
 
-![Giao diện thư viện ảnh Việt Nam](screenshot.png)
-
+![Giao diện đồng hồ điện tử](screenshot.png)
 ## Author
 
 - Họ tên: thaolee0307
