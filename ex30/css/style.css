@@ -1,0 +1,69 @@
+:root {
+    --blue: #0d86ff;
+    --green: #00a758;
+    --yellow: #ffc800;
+    --red: #dc2c45;
+    --cyan: #00b4ef;
+    --white: #ffffff;
+    --black: #17191c;
+    --light-gray: #f5f6f8;
+    --page-bg: var(--light-gray);
+    --card-bg: var(--white);
+    --text-color: var(--black);
+    --sidebar-bg: var(--black);
+}
+
+body {
+    background-color: var(--page-bg);
+    color: var(--text-color);
+}
+
+.sidebar {
+    width: 230px;
+    background-color: var(--sidebar-bg);
+}
+.sidebar .nav-link.active {
+    background-color: var(--blue);
+    color: var(--white);
+}
+
+.card, .list-group-item { background-color: var(--card-bg); color: var(--text-color); }
+.card-header.bg-white { background-color: var(--card-bg); font-size: 1rem; }
+
+.progress { --bs-progress-height: 6px; }
+
+.fg-primary { color: var(--blue); }
+.fg-success { color: var(--green); }
+.fg-warning { color: var(--yellow); }
+.fg-danger  { color: var(--red); }
+
+.progress-bar.theme-primary, .badge.theme-primary { background-color: var(--blue); }
+.progress-bar.theme-success, .badge.theme-success { background-color: var(--green); }
+.progress-bar.theme-warning, .badge.theme-warning { background-color: var(--yellow); }
+.progress-bar.theme-danger  { background-color: var(--red); }
+.badge.theme-info { background-color: var(--cyan); }
+.badge.theme-info, .badge.theme-warning { color: var(--black); }
+
+@media (max-width: 767.98px) {
+    .layout { align-content: flex-start; }
+    .sidebar { width: 100%; }
+    main.col { flex-basis: 100%; }
+    .sidebar .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .sidebar .nav-link.w-100 { width: auto; }
+    .page-header {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #101214;
+        --card-bg: #1d2025;
+        --text-color: #e9ecef;
+        --sidebar-bg: #08090a;
+    }
+}
