@@ -1,0 +1,132 @@
+:root {
+    --bg: #ffffff;
+    --text: #0f172a;
+    --card: #f1f5f9;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+}
+
+body.toi {
+    --bg: #0f172a;
+    --text: #e2e8f0;
+    --card: #1e293b;
+    --border: #334155;
+    --accent: #60a5fa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.thanh-dau {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto 24px;
+}
+
+.thanh-dau h1 {
+    font-size: 28px;
+}
+
+.cong-gat {
+    position: relative;
+    width: 64px;
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    background: var(--border);
+    cursor: pointer;
+    transition: background 0.4s ease;
+}
+
+.cong-gat .cham {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform 0.4s ease;
+}
+
+body.toi .cong-gat {
+    background: var(--accent);
+}
+body.toi .cong-gat .cham {
+    transform: translateX(32px);
+}
+
+.noi-dung {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.the {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.the h2 {
+    font-size: 18px;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.the p {
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+code {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.chan-trang {
+    max-width: 900px;
+    margin: 24px auto 0;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+    .thanh-dau h1 {
+        font-size: 20px;
+    }
+    .the {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
