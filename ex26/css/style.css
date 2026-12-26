@@ -1,0 +1,63 @@
+:root {
+    color-scheme: light dark;
+    --page-bg: #f6f7f9;
+    --card-bg: #ffffff;
+    --text-color: #1f2328;
+    --border-color: #d0d5dd;
+    --primary-color: #00a857;
+    --on-primary-color: #ffffff;
+}
+
+body {
+    background-color: var(--page-bg);
+    color: var(--text-color);
+}
+
+.club-card {
+    max-width: 720px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+    overflow: hidden;
+}
+
+.club-card .card-header {
+    background-color: var(--primary-color);
+    color: var(--on-primary-color);
+}
+
+.club-card .form-control {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.club-card .form-control:focus {
+    border-color: var(--primary-color);
+}
+
+@media (max-width: 576px) {
+    .club-card .card-body {
+        padding: 1rem;
+    }
+
+    .form-actions {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 0.5rem;
+    }
+
+    .form-actions .me-3 {
+        margin-right: 0;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #121416;
+        --card-bg: #1c1f23;
+        --text-color: #e6e8eb;
+        --border-color: #3a4047;
+        --primary-color: #067a43;
+    }
+}
