@@ -1,0 +1,75 @@
+let congViec = [
+    { id: 1, ten: "Đọc chương HTML5 cơ bản", done: true },
+    { id: 2, ten: "Làm bài tập CSS Grid", done: false },
+    { id: 3, ten: "Quay video OBS nộp bài", done: false },
+];
+
+const form = document.getElementById("form-them");
+const oNhap = document.getElementById("o-nhap");
+const danhSach = document.getElementById("danh-sach");
+const chanTrang = document.getElementById("chan-trang");
+
+function render() {
+    danhSach.innerHTML = "";
+
+    congViec.forEach(function (viec) {
+        const li = document.createElement("li");
+        li.dataset.id = viec.id;
+        if (viec.done) li.classList.add("done");
+
+        const oKiem = document.createElement("span");
+        oKiem.className = "o-kiem";
+
+        const tenViec = document.createElement("span");
+        tenViec.className = "ten-viec";
+        tenViec.textContent = viec.ten;
+
+        const nutXoa = document.createElement("button");
+        nutXoa.className = "nut-xoa";
+        nutXoa.type = "button";
+        nutXoa.textContent = "Xoá";
+
+        li.append(oKiem, tenViec, nutXoa);
+        danhSach.appendChild(li);
+    });
+
+    const conLai = congViec.filter(function (v) {
+        return !v.done;
+    }).length;
+    chanTrang.textContent = "Còn " + conLai + " việc chưa hoàn thành";
+}
+
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const ten = oNhap.value.trim();
+    if (ten === "") return;
+
+    congViec.push({ id: Date.now(), ten: ten, done: false });
+
+    oNhap.value = "";
+    oNhap.focus();
+    render();
+});
+
+danhSach.addEventListener("click", function (e) {
+    const li = e.target.closest("li");
+    if (!li) return;
+
+    const id = Number(li.dataset.id);
+
+    if (e.target.closest(".nut-xoa")) {
+        congViec = congViec.filter(function (v) {
+        return v.id !== id;
+        });
+    } else {
+        const viec = congViec.find(function (v) {
+        return v.id === id;
+        });
+        viec.done = !viec.done;
+    }
+
+    render();
+});
+
+render();
